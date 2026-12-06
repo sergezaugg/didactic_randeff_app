@@ -11,13 +11,8 @@ WORKDIR /srv/shiny-server
 
 # Install Linux system dependencies
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    libfreetype6-dev \
     libpng-dev \
-    libtiff-dev \
-    libjpeg-dev \
-    libwebp-dev \
     libharfbuzz-dev \
-    libfribidi-dev \
     pkg-config \
     && rm -rf /var/lib/apt/lists/*
 
@@ -34,7 +29,6 @@ ENV RENV_CONFIG_CACHE_SYMLINKS=FALSE
 COPY renv.lock /srv/shiny-server/
 
 # Restore R packages
-#RUN R -e "renv::restore(prompt = FALSE)"
 RUN R -e "renv::restore(library = .libPaths(), prompt = FALSE)"
 
 # Copy application

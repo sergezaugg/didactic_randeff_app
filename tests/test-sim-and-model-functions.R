@@ -5,7 +5,8 @@
 # testthat::test_file("tests/test-sim-and-model-functions.R")
 # ---------------------------
 
-library(tidyverse)
+library(dplyr)
+library(ggplot2)
 library(lme4)
 source("../src/utils.R")
 

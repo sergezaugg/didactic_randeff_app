@@ -13,6 +13,15 @@
 # renv::snapshot()
 
 
+# 
+# lock <- renv::lockfile_read("renv.lock")
+# 
+# c(
+#   tidyverse = "tidyverse" %in% names(lock$Packages),
+#   ragg = "ragg" %in% names(lock$Packages)
+# )
+
+
 
 
 # install.packages("styler")
@@ -22,5 +31,9 @@
 # styler::style_file("src/ui_static_pages.R")
 # styler::style_file("src/server_modules.R")
 # styler::style_file("src/ui_modules.R")
+
+
+
+
 
 

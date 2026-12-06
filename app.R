@@ -3,8 +3,10 @@
 # Author : Serge Zaugg
 # ---------------------------
 
+library(dplyr)
+library(ggplot2)
+library(tibble)
 library(shiny)
-library(tidyverse)
 library(bslib)
 library(lme4)
 source("src/utils.R")
