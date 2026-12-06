@@ -96,7 +96,7 @@ plot_hierarchical_data <- function(dat, dark_mode = FALSE) {
   fg <- if (dark_mode) "#E0E0E0" else "#000000"
   border <- if (dark_mode) "#777777" else "#000000"
   point_col <- if (dark_mode) "#E0E0E0" else "#404040"
-  clust_col <- if (dark_mode) "cyan" else "#3399ff"
+  clust_col <- if (dark_mode) "#80BDFF" else "#2E8AE6"
 
   ggplot(dat, aes(x = factor(cluster), y = y)) +
     geom_jitter(width = 0.1, height = 0, colour = point_col) +
@@ -143,11 +143,18 @@ make_forest_plot <- function(lm_obj, lme_obj, true_effect, dark_mode = FALSE) {
   bg <- if (dark_mode) "#000000" else "white"
   fg <- if (dark_mode) "#E0E0E0" else "#000000"
   border <- if (dark_mode) "#777777" else "#000000"
-  line_col <- if (dark_mode) "cyan" else "#3399ff"
-  clust_col <- if (dark_mode) "cyan" else "#3399ff"
+  line_col <- if (dark_mode) "#80BDFF" else "#2E8AE6"
+  clust_col <- if (dark_mode) "#80BDFF" else "#2E8AE6"
 
   ggplot(plot_df, aes(x = Model, y = Estimate)) +
-    geom_hline(yintercept = 0.0, linetype = "dashed", color = line_col) +
+    geom_hline(yintercept = 0.0, linetype = "dashed", color = "#777777") +
+    annotate("text", x = -Inf, y = 0.0, label = "H0",
+             vjust = -0.6, hjust = -0.1, size = 5, color = "#777777"
+    ) +
+    geom_hline(yintercept = true_effect(), linetype = "dashed", color = line_col) +
+    annotate("text", x = -Inf, y = true_effect(), label = "True effect",
+      vjust = -0.6, hjust = -0.3, size = 5, color = line_col
+    ) +
     geom_errorbar(
       aes(ymin = ci_lower, ymax = ci_upper),
       width = 0.15,

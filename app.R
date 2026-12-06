@@ -64,7 +64,7 @@ server <- function(input, output, session) {
   server_module_prepare_lme_outputs(id = "pg01b", lme_obj = slm_obj)
   # make_forest_plot
   true_effect_num <- server_module_get_true_effect_num(id = "pg01")
-  server_module_make_forest_plot(id = "drk", lm_obj = slm_obj, lme_obj = lme_obj)
+  server_module_make_forest_plot(id = "drk", lm_obj = slm_obj, lme_obj = lme_obj, true_effect = true_effect_num)
 }
 
 
