@@ -8,9 +8,21 @@
 # renv::snapshot() # Update renv.lock (uses static code analysis, not the packages currently loaded)
 # renv::activate()
 # renv::restore()  # Restore packages from renv.lock
-# ---------------------------
 
-# "flatly" "zephyr" "cosmo" "litera" "minty" "sandstone"
+# renv::settings$ignored.packages(c("testthat", "shinytest2"))
+# renv::snapshot()
+
+
+# 
+# lock <- renv::lockfile_read("renv.lock")
+# 
+# c(
+#   tidyverse = "tidyverse" %in% names(lock$Packages),
+#   ragg = "ragg" %in% names(lock$Packages)
+# )
+
+
+
 
 # install.packages("styler")
 # styler::style_file("app.R")
@@ -19,5 +31,9 @@
 # styler::style_file("src/ui_static_pages.R")
 # styler::style_file("src/server_modules.R")
 # styler::style_file("src/ui_modules.R")
+
+
+
+
 
 

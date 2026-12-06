@@ -1,13 +1,13 @@
 # ---------------------------
 # Description : startup smoke test
 # Author : Serge Zaugg
+# shinytest2
+# testthat
 # testthat::test_dir("tests")
 # testthat::test_file("tests/test-app-startup.R")
 # ---------------------------
 
-library(shinytest2)
-
-test_that("Shiny app starts successfully", {
+testthat::test_that("Shiny app starts successfully", {
   
   app <- shinytest2::AppDriver$new(
     app_dir = testthat::test_path(".."),

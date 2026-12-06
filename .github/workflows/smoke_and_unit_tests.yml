@@ -24,7 +24,11 @@ jobs:
 
       - name: Restore renv dependencies
         uses: r-lib/actions/setup-renv@v2
-
+        
+      - name: Install testing dependencies
+        run: |
+          Rscript -e 'install.packages(c("testthat", "shinytest2"))'
+        
       - name: Run testthat
         run: |
           Rscript -e 'testthat::test_file("tests/test-app-startup.R")'

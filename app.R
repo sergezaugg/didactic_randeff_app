@@ -3,8 +3,10 @@
 # Author : Serge Zaugg
 # ---------------------------
 
+library(dplyr)
+library(ggplot2)
+library(tibble)
 library(shiny)
-library(tidyverse)
 library(bslib)
 library(lme4)
 source("src/utils.R")
@@ -21,7 +23,7 @@ ui <- page_navbar(
   title = app_custom_title(text = "Random Effects Playground"),
   padding = c(25, 5, 50, 5),
   header = includeCSS("styles/styles.css"),
-  app_custom_footer(text = "v0.9.7-β - © 2026 Serge Zaugg"),
+  app_custom_footer(text = "v0.9.8-β - © 2026 Serge Zaugg"),
   theme = bs_theme(version = 5, bootswatch = "sandstone", bg = "#F5F1E9", fg = "#000000"),
 
   # Page 1
