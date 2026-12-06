@@ -5,7 +5,7 @@
 
 ## 1. Build image 
 ```
-docker build --no-cache -t didactic-randeff-app:v0.0.0 -f docker/v2/Dockerfile .
+docker build --no-cache -t didactic-randeff-app:v0.0.0 -f docker/v3/Dockerfile .
 ```
 
 ## 2. Usage 
