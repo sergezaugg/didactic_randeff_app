@@ -27,4 +27,13 @@ jobs:
 
       - name: Run testthat
         run: |
-          Rscript -e 'testthat::test_dir("tests")'
+          Rscript -e 'testthat::test_file("tests/test-app-startup.R")'
+          Rscript -e 'testthat::test_file("tests/test-sim-and-model-functions.R")'
+          
+
+
+
+
+
+
+
