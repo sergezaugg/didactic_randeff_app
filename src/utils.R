@@ -97,15 +97,30 @@ plot_hierarchical_data <- function(dat, dark_mode = FALSE) {
   border <- if (dark_mode) "#777777" else "#000000"
   point_col <- if (dark_mode) "#E0E0E0" else "#404040"
   clust_col <- if (dark_mode) "#80BDFF" else "#2E8AE6"
+  grp_mean_col <- if (dark_mode) "#00ffff" else "#00ffff"
 
   ggplot(dat, aes(x = factor(cluster), y = y)) +
     geom_jitter(width = 0.1, height = 0, colour = point_col) +
     geom_hline(
       aes(yintercept = mu),
-      colour = "red",
+      colour = grp_mean_col,
       linewidth = 0.8,
       linetype = "dashed"
     ) +
+    
+    # Annotation above each group mean line
+    geom_text(
+      aes(
+        x = -Inf,
+        y = mu,
+        label = "Group Mean"
+      ),
+      hjust = -0.1,
+      vjust = -0.6,
+      colour = grp_mean_col,
+      size = 5
+    ) +
+    
     geom_segment(
       aes(
         x = x_pos - 0.2,
