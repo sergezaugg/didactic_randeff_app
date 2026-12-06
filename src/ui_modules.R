@@ -26,9 +26,9 @@ ui_module_sim_param_usr_input <- function(id, icon, title = "") {
           inputId = ns("mu_a"),
           "Mean A", min = 0, max = 5, value = 3, step = 0.2, ticks = FALSE
         ),
-        numericInput(
+        sliderInput(
           inputId = ns("n_between_a"),
-          "N Clusters A", 5, min = 1
+          "N Clusters A", min = 2, max = 20, value = 5, step = 1, ticks = FALSE
         ),
         br(),
         br(),
@@ -44,25 +44,41 @@ ui_module_sim_param_usr_input <- function(id, icon, title = "") {
           inputId = ns("mu_b"),
           "Mean B", min = 0, max = 5, value = 3, step = 0.2, ticks = FALSE
         ),
-        numericInput(
+        sliderInput(
           inputId = ns("n_between_b"),
-          "N Clusters B", 5, min = 1
+          "N Clusters B", min = 2, max = 20, value = 5, step = 1, ticks = FALSE
         )
       ),
       # Column 3
       div(
-        numericInput(
-          inputId = ns("sd_between"),
-          "SD clusters", 0.5, min = 0.1, max = 2, step = 0.1
+        
+        tagAppendAttributes(
+          numericInput(
+            inputId = ns("sd_between"),
+            "SD btw clusters", 0.5, min = 0.1, max = 2, step = 0.1
+          ),
+          onkeydown = "return false;" 
         ),
-        numericInput(
-          inputId = ns("sd_within"),
-          "SD residual", 0.2, min = 0.1, max = 2, step = 0.1
+        
+        tagAppendAttributes(
+          numericInput(
+            inputId = ns("sd_within"),
+            "SD residual", 0.2, min = 0.1, max = 2, step = 0.1
+          ),
+          onkeydown = "return false;" 
         ),
-        numericInput(
-          inputId = ns("n_within"),
-          "N per cluster", 10, min = 2, max = 20
-        )
+        
+        tagAppendAttributes(
+          numericInput(
+            inputId = ns("n_within"),
+            "N per cluster", 10, min = 2, max = 20
+          ),
+          onkeydown = "return false;" 
+        ),
+        
+        
+        
+        
       )
     )
   )

@@ -59,13 +59,13 @@ server_module_render_sim_data_plot <- function(id, df) {
 }
 
 
-server_module_make_forest_plot <- function(id, lm_obj, lme_obj) {
+server_module_make_forest_plot <- function(id, lm_obj, lme_obj, true_effect) {
   moduleServer(id, function(input, output, session) {
     plot_resu2 <- reactive({
       make_forest_plot(
         lm_obj = lm_obj(),
         lme_obj = lme_obj(),
-        true_effect = 99, # true_effect_num(),
+        true_effect = true_effect,
         dark_mode = identical(input$dark_mode, "dark")
       )
     })

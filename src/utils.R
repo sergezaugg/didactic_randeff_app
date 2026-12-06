@@ -93,19 +93,35 @@ plot_hierarchical_data <- function(dat, dark_mode = FALSE) {
     dplyr::ungroup()
 
   bg <- if (dark_mode) "#000000" else "white"
-  fg <- if (dark_mode) "#E0E0E0" else "#000000"
-  border <- if (dark_mode) "#777777" else "#000000"
-  point_col <- if (dark_mode) "#E0E0E0" else "#404040"
-  clust_col <- if (dark_mode) "cyan" else "#3399ff"
+  # fg <- if (dark_mode) "#E0E0E0" else "#000000"
+  fg <- if (dark_mode) "#c0ad8d" else "#302d27" # axis labels
+  border <- if (dark_mode) "#c0ad8d" else "#302d27" # plot borders
+  point_col <- if (dark_mode) "#E0E0E0" else "#000000"
+  clust_col <- if (dark_mode) "#FFB000" else "#E65D00"
+  grp_mean_col <- if (dark_mode) "#c0ad8d" else "#302d27"
 
   ggplot(dat, aes(x = factor(cluster), y = y)) +
     geom_jitter(width = 0.1, height = 0, colour = point_col) +
     geom_hline(
       aes(yintercept = mu),
-      colour = "red",
+      colour = grp_mean_col,
       linewidth = 0.8,
       linetype = "dashed"
     ) +
+    
+    # Annotation above each group mean line
+    geom_text(
+      aes(
+        x = -Inf,
+        y = mu,
+        label = "True Mean"
+      ),
+      hjust = -0.1,
+      vjust = -0.6,
+      colour = grp_mean_col,
+      size = 5
+    ) +
+    
     geom_segment(
       aes(
         x = x_pos - 0.2,
@@ -126,9 +142,12 @@ plot_hierarchical_data <- function(dat, dark_mode = FALSE) {
       axis.title = element_text(colour = fg, size = 16),
       panel.background = element_rect(fill = bg),
       plot.background = element_rect(fill = bg),
-      panel.border = element_rect(colour = border, fill = NA, linewidth = 1.0),
+      panel.border = element_rect(colour = border, fill = NA),
       strip.background = element_rect(fill = bg, colour = border),
-      strip.text = element_text(colour = fg, size = 16, face = "bold")
+      strip.text = element_text(colour = fg, size = 16, face = "bold"),
+      # Fix for the black borders/ticks from theme_classic()
+      axis.line = element_line(colour = border), 
+      axis.ticks = element_line(colour = border),
     )
 }
 
@@ -141,13 +160,21 @@ make_forest_plot <- function(lm_obj, lme_obj, true_effect, dark_mode = FALSE) {
     filter(Term == "groupB")
 
   bg <- if (dark_mode) "#000000" else "white"
-  fg <- if (dark_mode) "#E0E0E0" else "#000000"
-  border <- if (dark_mode) "#777777" else "#000000"
-  line_col <- if (dark_mode) "cyan" else "#3399ff"
-  clust_col <- if (dark_mode) "cyan" else "#3399ff"
+  # fg <- if (dark_mode) "#E0E0E0" else "#000000"
+  fg <- if (dark_mode) "#c0ad8d" else "#302d27"
+  border <- if (dark_mode) "#c0ad8d" else "#302d27"
+  line_col <- if (dark_mode) "#FFB000" else "#E65D00"
+  clust_col <- if (dark_mode) "#FFB000" else "#E65D00"
 
   ggplot(plot_df, aes(x = Model, y = Estimate)) +
-    geom_hline(yintercept = 0.0, linetype = "dashed", color = line_col) +
+    geom_hline(yintercept = 0.0, linetype = "dashed", color = "#777777") +
+    annotate("text", x = -Inf, y = 0.0, label = "H0",
+             vjust = -0.6, hjust = -0.1, size = 5, color = "#777777"
+    ) +
+    geom_hline(yintercept = true_effect(), linetype = "dashed", color = line_col) +
+    annotate("text", x = -Inf, y = true_effect(), label = "True effect",
+      vjust = -0.6, hjust = -0.3, size = 5, color = line_col
+    ) +
     geom_errorbar(
       aes(ymin = ci_lower, ymax = ci_upper),
       width = 0.15,
@@ -177,6 +204,9 @@ make_forest_plot <- function(lm_obj, lme_obj, true_effect, dark_mode = FALSE) {
       plot.background = element_rect(fill = bg),
       panel.border = element_rect(colour = border, fill = NA, linewidth = 1.0),
       strip.background = element_rect(fill = bg, colour = border),
-      strip.text = element_text(colour = fg, face = "bold", size = 16)
+      strip.text = element_text(colour = fg, face = "bold", size = 16),
+      # Fix for the black borders/ticks from theme_classic()
+      axis.line = element_line(colour = border), 
+      axis.ticks = element_line(colour = border),
     )
 }
