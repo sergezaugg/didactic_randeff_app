@@ -1,0 +1,15 @@
+
+
+
+
+docker login
+
+docker build            -t didactic-randeff-app:v0.9.6 -f docker/v2/Dockerfile .
+
+docker tag didactic-randeff-app:v0.9.6 sergezaugg/didactic-randeff-app:v0.9.6
+
+docker push sergezaugg/didactic-randeff-app:v0.9.6
+
+
+
+
