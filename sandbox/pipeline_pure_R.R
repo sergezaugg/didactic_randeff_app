@@ -83,9 +83,6 @@ make_forest_plot <- function(lm_obj, lme_obj){
 
 
 
-make_forest_plot(lm_obj, lme_obj)
-
-
 
 
 
