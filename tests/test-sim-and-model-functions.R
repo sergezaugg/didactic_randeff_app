@@ -43,6 +43,10 @@ make_test_lm <- function() {
   fit_simple_linear_model(df = make_test_data())
 }
 
+make_true_effect <- function() {
+  test_par$mu_b - test_par$mu_a
+}
+
 
 # ==========================================================
 # 1. DATA GENERATION
@@ -211,7 +215,7 @@ test_that("Forest plot returns a ggplot object", {
   p <- make_forest_plot(
     lm_obj = lm_obj,
     lme_obj = lme_obj,
-    true_effect = test_par$mu_b - test_par$mu_a
+    true_effect = make_true_effect
   )
   
   expect_s3_class(p, "ggplot")
