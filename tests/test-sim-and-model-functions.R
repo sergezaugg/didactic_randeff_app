@@ -5,7 +5,6 @@
 # testthat::test_file("tests/test-sim-and-model-functions.R")
 # ---------------------------
 
-library(testthat)
 library(tidyverse)
 library(lme4)
 source("../src/utils.R")
@@ -52,22 +51,22 @@ make_true_effect <- function() {
 # 1. DATA GENERATION
 # ==========================================================
 
-test_that("Data generation returns a data frame", {
+testthat::test_that("Data generation returns a data frame", {
   
   dat <- make_test_data()
   
-  expect_s3_class(dat, "data.frame")
+  testthat::expect_s3_class(dat, "data.frame")
 })
 
 
-test_that("Data generation produces the expected number of observations", {
+testthat::test_that("Data generation produces the expected number of observations", {
   
   dat <- make_test_data()
   
   expected_n <- (test_par$n_be_a + test_par$n_be_b) *
     test_par$n_wi
   
-  expect_equal(nrow(dat), expected_n)
+  testthat::expect_equal(nrow(dat), expected_n)
 })
 
 

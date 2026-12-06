@@ -8,9 +8,12 @@
 # renv::snapshot() # Update renv.lock (uses static code analysis, not the packages currently loaded)
 # renv::activate()
 # renv::restore()  # Restore packages from renv.lock
-# ---------------------------
 
-# "flatly" "zephyr" "cosmo" "litera" "minty" "sandstone"
+# renv::settings$ignored.packages(c("testthat", "shinytest2"))
+# renv::snapshot()
+
+
+
 
 # install.packages("styler")
 # styler::style_file("app.R")
