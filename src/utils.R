@@ -93,9 +93,10 @@ plot_hierarchical_data <- function(dat, dark_mode = FALSE) {
     dplyr::ungroup()
 
   bg <- if (dark_mode) "#000000" else "white"
-  fg <- if (dark_mode) "#E0E0E0" else "#000000"
-  border <- if (dark_mode) "#777777" else "#000000"
-  point_col <- if (dark_mode) "#E0E0E0" else "#404040"
+  # fg <- if (dark_mode) "#E0E0E0" else "#000000"
+  fg <- if (dark_mode) "#777777" else "#404040"
+  border <- if (dark_mode) "#777777" else "#404040"
+  point_col <- if (dark_mode) "#E0E0E0" else "#000000"
   clust_col <- if (dark_mode) "#FFB000" else "#E65D00"
   grp_mean_col <- if (dark_mode) "#777777" else "#404040"
 
@@ -113,7 +114,7 @@ plot_hierarchical_data <- function(dat, dark_mode = FALSE) {
       aes(
         x = -Inf,
         y = mu,
-        label = "Group Mean"
+        label = "True Mean"
       ),
       hjust = -0.1,
       vjust = -0.6,
@@ -156,8 +157,9 @@ make_forest_plot <- function(lm_obj, lme_obj, true_effect, dark_mode = FALSE) {
     filter(Term == "groupB")
 
   bg <- if (dark_mode) "#000000" else "white"
-  fg <- if (dark_mode) "#E0E0E0" else "#000000"
-  border <- if (dark_mode) "#777777" else "#000000"
+  # fg <- if (dark_mode) "#E0E0E0" else "#000000"
+  fg <- if (dark_mode) "#777777" else "#404040"
+  border <- if (dark_mode) "#777777" else "#404040"
   line_col <- if (dark_mode) "#FFB000" else "#E65D00"
   clust_col <- if (dark_mode) "#FFB000" else "#E65D00"
 
