@@ -1,4 +1,4 @@
-# v1 - worked with gh actions
+# 
 name: R Shiny CI
 
 on:

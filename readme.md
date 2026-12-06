@@ -1,5 +1,12 @@
 # Random Effects Playground
 
+[![Python package tests](https://github.com/sergezaugg/didactic_randeff_app/actions/workflows/smoke_and_unit_tests.yml/badge.svg)](https://github.com/sergezaugg/didactic_randeff_app/actions/workflows/smoke_and_unit_tests.yml)
+![R](https://img.shields.io/badge/R-4.5.1-blue?logo=r&logoColor=white)
+[![GitHub tag](https://img.shields.io/github/v/tag/sergezaugg/didactic_randeff_app)](https://github.com/sergezaugg/didactic_randeff_app/tags)
+![License](https://img.shields.io/badge/license-MIT-green)
+[![Deployed on Posit Connect Cloud](https://img.shields.io/badge/Deployed%20on-Posit%20Connect%20Cloud-blue?logo=posit&logoColor=white)](https://serge-zaugg-pydjbphjadcd0.share.connect.posit.cloud/)  
+
+
 ### Features
 This didactic Shiny app provides an intuitive introduction to clustered data and 
 linear mixed-effects models (LMMs) for non-statisticians. Users can simulate clustered 
