@@ -94,11 +94,11 @@ plot_hierarchical_data <- function(dat, dark_mode = FALSE) {
 
   bg <- if (dark_mode) "#000000" else "white"
   # fg <- if (dark_mode) "#E0E0E0" else "#000000"
-  fg <- if (dark_mode) "#777777" else "#404040"
-  border <- if (dark_mode) "#777777" else "#404040"
+  fg <- if (dark_mode) "#c0ad8d" else "#302d27" # axis labels
+  border <- if (dark_mode) "#c0ad8d" else "#302d27" # plot borders
   point_col <- if (dark_mode) "#E0E0E0" else "#000000"
   clust_col <- if (dark_mode) "#FFB000" else "#E65D00"
-  grp_mean_col <- if (dark_mode) "#777777" else "#404040"
+  grp_mean_col <- if (dark_mode) "#c0ad8d" else "#302d27"
 
   ggplot(dat, aes(x = factor(cluster), y = y)) +
     geom_jitter(width = 0.1, height = 0, colour = point_col) +
@@ -142,9 +142,12 @@ plot_hierarchical_data <- function(dat, dark_mode = FALSE) {
       axis.title = element_text(colour = fg, size = 16),
       panel.background = element_rect(fill = bg),
       plot.background = element_rect(fill = bg),
-      panel.border = element_rect(colour = border, fill = NA, linewidth = 1.0),
+      panel.border = element_rect(colour = border, fill = NA),
       strip.background = element_rect(fill = bg, colour = border),
-      strip.text = element_text(colour = fg, size = 16, face = "bold")
+      strip.text = element_text(colour = fg, size = 16, face = "bold"),
+      # Fix for the black borders/ticks from theme_classic()
+      axis.line = element_line(colour = border), 
+      axis.ticks = element_line(colour = border),
     )
 }
 
@@ -158,8 +161,8 @@ make_forest_plot <- function(lm_obj, lme_obj, true_effect, dark_mode = FALSE) {
 
   bg <- if (dark_mode) "#000000" else "white"
   # fg <- if (dark_mode) "#E0E0E0" else "#000000"
-  fg <- if (dark_mode) "#777777" else "#404040"
-  border <- if (dark_mode) "#777777" else "#404040"
+  fg <- if (dark_mode) "#c0ad8d" else "#302d27"
+  border <- if (dark_mode) "#c0ad8d" else "#302d27"
   line_col <- if (dark_mode) "#FFB000" else "#E65D00"
   clust_col <- if (dark_mode) "#FFB000" else "#E65D00"
 
@@ -201,6 +204,9 @@ make_forest_plot <- function(lm_obj, lme_obj, true_effect, dark_mode = FALSE) {
       plot.background = element_rect(fill = bg),
       panel.border = element_rect(colour = border, fill = NA, linewidth = 1.0),
       strip.background = element_rect(fill = bg, colour = border),
-      strip.text = element_text(colour = fg, face = "bold", size = 16)
+      strip.text = element_text(colour = fg, face = "bold", size = 16),
+      # Fix for the black borders/ticks from theme_classic()
+      axis.line = element_line(colour = border), 
+      axis.ticks = element_line(colour = border),
     )
 }
