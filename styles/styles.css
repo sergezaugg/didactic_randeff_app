@@ -1,6 +1,7 @@
-/* =========================
+/* =====================================================
 CSS styles 
-========================= */
+===================================================== */
+
 
 /* Main container */
 .container-fluid {
@@ -28,37 +29,6 @@ CSS styles
   z-index: 9999;
 }
 
-
-
-
-/* Light mode – warm cream */
-:root {
-  --vb-bg: #f7f0dc;
-  --vb-text: #302d27;
-  --vb-title: #85745c;
-  --vb-border: #85745c;
-}
-
-/* Dark mode – warm charcoal / brown */
-[data-bs-theme="dark"] {
-  --vb-bg: #302d27;
-  --vb-text: #f7f0dc;
-  --vb-title: #c0ad8d;
-  --vb-border: #c0ad8d;
-}
-
-/*---------------
-Value boxes 
-----------------*/
-
-.custom-value-box {
-  background-color: var(--vb-bg) !important;
-  color: var(--vb-text) !important;
-  border: 1px solid var(--vb-border);
-  text-align: center;
-  font-size: 18px;
-}
-
 .custom-value-box .value-box-title {
   color: var(--vb-title) !important;
   font-size: 20px;
@@ -70,80 +40,90 @@ Value boxes
 }
 
 
-/*---------------
-btn-primary
-----------------*/
-
-/* Primary buttons – adapt to light/dark mode */
-.btn-primary {
-  background-color: var(--vb-bg) !important;
-  color: var(--vb-text) !important;
-  border: 2px solid var(--vb-border) !important;
+/* =========================
+LIGHT MODE — WARM STONE
+========================= */
+   
+[data-bs-theme='light'] h6 {
+    font-size: 1.1rem;
+    color: rgb(57, 51, 46);
+    font-weight: 650;
 }
 
-/* Hover */
-.btn-primary:hover {
-  background-color: var(--vb-border) !important;
-  color: var(--vb-text) !important;
-  border-color: var(--vb-title) !important;
+[data-bs-theme='light'] {
+  --bs-body-bg: rgb(247, 242, 237);
+  --bs-body-color: rgb(57, 51, 46);
+  --bs-heading-color: var(--bs-body-color);
 }
 
-/* Focus */
-.btn-primary:focus {
-  box-shadow: 0 0 0 0.2rem rgba(180, 150, 90, 0.2) !important;
+[data-bs-theme="light"] .card {
+  --bs-card-bg: #EBE3DA;
+  --bs-card-border-color: rgb(207, 197, 184);
 }
 
-/* Active / pressed */
-.btn-primary:active,
-.btn-primary.active {
-  background-color: var(--vb-border) !important;
-  color: var(--vb-text) !important;
+/* Buttons */
+[data-bs-theme="light"] button[id$="btn_rerun"],
+[data-bs-theme="light"] button[id$="btn_rerun_sim"] {
+  --bs-btn-bg: rgb(118, 100, 81);
+  --bs-btn-hover-bg: rgb(96, 80, 64);
+  --bs-btn-active-bg: rgb(81, 67, 53);
+  --bs-btn-border-color: rgb(118, 100, 81);
+  --bs-btn-color: rgb(255, 255, 255);
+
+  color: rgb(36, 33, 30) !important;
+  background-color: rgb(195, 184, 170) !important;
+  background-image: none !important;
 }
 
-
-/*---------------
-SLIDERS – 
-----------------*/   
-  
-/* Sliders – Sandstone light/dark */
-
-.irs--shiny .irs-line {
-  background: var(--vb-border) !important;
+[data-bs-theme="light"] .custom-value-box,
+[data-bs-theme="light"] .custom-value-box > .value-box-area {
+  background: #f7f0dc !important;
+  color: rgb(57, 51, 46) !important;
 }
-
-.irs--shiny .irs-bar {
-  background: var(--vb-title) !important;
-}
-
-.irs--shiny .irs-handle {
-  background: var(--vb-bg) !important;
-  border: 2px solid var(--vb-title) !important;
-}
-
-.irs--shiny .irs-single,
-.irs--shiny .irs-from,
-.irs--shiny .irs-to {
-  background: var(--vb-bg) !important;
-  color: var(--vb-text) !important;
-  border: 1px solid var(--vb-border) !important;
-}
-
-.irs--shiny .irs-single::before,
-.irs--shiny .irs-from::before,
-.irs--shiny .irs-to::before {
-  border-top-color: var(--vb-border) !important;
-}
-
-.irs--shiny .irs-min,
-.irs--shiny .irs-max {
-  color: var(--vb-text) !important;
-}
-
-.irs--shiny .irs-grid-text {
-  color: var(--vb-title) !important;
-}
- 
    
    
-   
-   
+
+
+/* =========================
+   DARK MODE — WARM CHARCOAL
+   ========================= */
+
+[data-bs-theme='dark'] h6 {
+    font-size: 1.1rem;
+    color: rgb(216, 208, 197);
+    font-weight: 650;
+}
+
+[data-bs-theme='dark'] {
+  --bs-body-bg: rgb(8, 5, 00);
+  --bs-body-color: rgb(216, 208, 197);
+  --bs-heading-color: var(--bs-body-color);
+}
+
+[data-bs-theme="dark"] .card {
+  --bs-card-bg: #191612;
+  --bs-card-border-color: rgb(81, 72, 64);
+}
+
+/* Buttons */
+[data-bs-theme="dark"] button[id$="btn_rerun"],
+[data-bs-theme="dark"] button[id$="btn_rerun_sim"] {
+  --bs-btn-bg: rgb(181, 161, 139);
+  --bs-btn-hover-bg: rgb(198, 179, 157);
+  --bs-btn-active-bg: rgb(157, 137, 115);
+  --bs-btn-border-color: rgb(181, 161, 139);
+  --bs-btn-color: rgb(36, 33, 30);
+
+  color: rgb(232, 222, 210)  !important;
+  background-color: rgb(81, 72, 64) !important;
+  background-image: none !important;
+}
+
+[data-bs-theme="dark"] .custom-value-box,
+[data-bs-theme="dark"] .custom-value-box > .value-box-area {
+  background: #302d27 !important;
+  color: rgb(216, 208, 197) !important;
+}
+
+
+
