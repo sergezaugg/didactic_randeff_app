@@ -9,6 +9,8 @@ library(tibble)
 library(shiny)
 library(bslib)
 library(lme4)
+library(thematic)
+
 source("src/utils.R")
 source("src/utils_styles.R")
 source("src/ui_modules.R")
@@ -19,12 +21,21 @@ source("contents/text_for_pages.R")
 # Tell shiny where to find contents
 addResourcePath("contents", "contents")
 
+thematic::thematic_shiny()
+ggplot2::theme_set(theme_linedraw())
+
 ui <- page_navbar(
   title = app_custom_title(text = "Random Effects Playground"),
   padding = c(25, 5, 50, 5),
   header = includeCSS("styles/styles.css"),
-  app_custom_footer(text = "v0.9.8-β - © 2026 Serge Zaugg"),
-  theme = bs_theme(version = 5, bootswatch = "sandstone", bg = "#F5F1E9", fg = "#000000"),
+  app_custom_footer(text = "v0.9.9 - © 2026 Serge Zaugg"),
+  
+  theme = bs_theme(version = 5, 
+    bootswatch = "cerulean", 
+    primary = "#B5A18B", secondary = "#B5A18B",
+    bg = "#EBE3DA", fg = "#191612"
+  ),
+  
 
   # Page 1
   nav_panel(
