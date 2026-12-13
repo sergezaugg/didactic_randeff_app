@@ -8,8 +8,8 @@
 library(dplyr)
 library(ggplot2)
 library(lme4)
+library(tibble)
 source("../src/utils.R")
-
 
 # ---------------------------
 # Shared test parameters
