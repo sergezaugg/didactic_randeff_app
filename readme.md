@@ -1,7 +1,11 @@
 # Random Effects Playground
 
-[![R Shiny CI](https://github.com/sergezaugg/didactic_randeff_app/actions/workflows/smoke_and_unit_tests.yml/badge.svg)](https://github.com/sergezaugg/didactic_randeff_app/actions/workflows/smoke_and_unit_tests.yml)
-[![R Shiny CI](https://github.com/sergezaugg/didactic_randeff_app/actions/workflows/smoke_and_unit_tests.yml/badge.svg?event=pull_request)](https://github.com/sergezaugg/didactic_randeff_app/actions/workflows/smoke_and_unit_tests.yml)
+[![R Shiny CI](https://github.com/sergezaugg/didactic_randeff_app/actions/workflows/smoke_and_unit_tests.yml/badge.svg)]
+(https://github.com/sergezaugg/didactic_randeff_app/actions/workflows/smoke_and_unit_tests.yml)
+
+[![R Shiny CI](https://github.com/sergezaugg/didactic_randeff_app/actions/workflows/smoke_and_unit_tests.yml/badge.svg?event=pull_request)]
+(https://github.com/sergezaugg/didactic_randeff_app/actions/workflows/smoke_and_unit_tests.yml)
+
 [![Docker build](https://github.com/sergezaugg/didactic_randeff_app/actions/workflows/docker-publish.yml/badge.svg)](https://github.com/sergezaugg/didactic_randeff_app/actions/workflows/docker-publish.yml)
 ![R](https://img.shields.io/badge/R-4.5.1-blue?logo=r&logoColor=white)
 [![GitHub tag](https://img.shields.io/github/v/tag/sergezaugg/didactic_randeff_app)](https://github.com/sergezaugg/didactic_randeff_app/tags)
