@@ -21,7 +21,15 @@ ui_quick_guide <- function(icon, title) {
     ),
     tags$hr(style = "margin-top: 2px; margin-bottom: 2px;"),
     p(ptext$quick_guide_tx_5a),
-    p(ptext$quick_guide_tx_5b)
+    p(ptext$quick_guide_tx_5b),
+    
+    checkboxInput(
+      # inputId = ns("use_reml"),
+      inputId = "use_reml",
+      label = "REML",
+      value = FALSE
+    )
+    
   )
 }
 

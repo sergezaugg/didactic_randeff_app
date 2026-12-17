@@ -32,9 +32,9 @@ generate_hierarchical_data <- function(par) {
 }
 
 
-fit_random_effects_model <- function(df) {
-  mod <- lmer(y ~ group + (1 | cluster), data = df)
-  mod_null <- lmer(y ~ 1 + (1 | cluster), data = df)
+fit_random_effects_model <- function(df, REML = TRUE) {
+  mod <- lmer(y ~ group + (1 | cluster), data = df, REML = REML)
+  mod_null <- lmer(y ~ 1 + (1 | cluster), data = df, REML = REML)
 
   ci <- confint(mod, parm = "beta_", method = "profile")
 

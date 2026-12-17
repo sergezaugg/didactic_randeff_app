@@ -76,9 +76,9 @@ server_module_make_forest_plot <- function(id, lm_obj, lme_obj, true_effect) {
 }
 
 
-server_module_fit_re_mod <- function(df) {
+server_module_fit_re_mod <- function(df, REML) {
   reactive({
-    fit_random_effects_model(df = df())
+    fit_random_effects_model(df = df(), REML = REML())
   })
 }
 

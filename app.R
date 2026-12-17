@@ -70,7 +70,12 @@ server <- function(input, output, session) {
   dat <- server_module_gen_data(id = "pg01")
   server_module_render_sim_data_plot(id = "drk", df = dat)
   # fit lme model
-  lme_obj <- server_module_fit_re_mod(df = dat) # not using input or output
+  # lme_obj <- server_module_fit_re_mod(df = dat, REML = input$use_reml) # not using input or output
+  lme_obj <- server_module_fit_re_mod(
+    df = dat,
+    REML = reactive(input$use_reml)
+  )
+  
   server_module_prepare_lme_outputs(id = "pg01a", lme_obj = lme_obj)
   # fit simple lm
   slm_obj <- server_module_fit_lm_mod(df = dat) # not using input or output
