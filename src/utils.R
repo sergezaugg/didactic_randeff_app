@@ -4,9 +4,6 @@
 # ---------------------------
 
 
-
-
-
 generate_hierarchical_data <- function(par) {
   n <- (par$n_be_a + par$n_be_b) * par$n_wi
   n_clu <- (par$n_be_a + par$n_be_b)
@@ -91,7 +88,6 @@ fit_simple_linear_model <- function(df) {
 
 
 plot_hierarchical_data <- function(dat, dark_mode = FALSE) {
-  
   dat <- dat |>
     dplyr::group_by(group) |>
     dplyr::mutate(x_pos = as.numeric(factor(cluster))) |>
@@ -108,7 +104,7 @@ plot_hierarchical_data <- function(dat, dark_mode = FALSE) {
       linewidth = 0.8,
       linetype = "dashed"
     ) +
-    
+
     # Annotation above each group mean line
     geom_text(
       aes(
@@ -120,7 +116,6 @@ plot_hierarchical_data <- function(dat, dark_mode = FALSE) {
       vjust = -0.6,
       size = 5
     ) +
-    
     geom_segment(
       aes(
         x = x_pos - 0.2,
@@ -162,12 +157,14 @@ make_forest_plot <- function(lm_obj, lme_obj, true_effect, dark_mode = FALSE) {
 
   ggplot(plot_df, aes(x = Model, y = Estimate)) +
     geom_hline(yintercept = 0.0, linetype = "dashed") +
-    annotate("text", x = -Inf, y = 0.0, label = "H0",
-             vjust = -0.6, hjust = -0.1, size = 5
+    annotate("text",
+      x = -Inf, y = 0.0, label = "H0",
+      vjust = -0.6, hjust = -0.1, size = 5
     ) +
     geom_hline(yintercept = true_effect(), linetype = "dashed") +
-    annotate("text", x = -Inf, y = true_effect(), label = "True effect",
-      vjust = -0.6, hjust = -0.3, size = 5, 
+    annotate("text",
+      x = -Inf, y = true_effect(), label = "True effect",
+      vjust = -0.6, hjust = -0.3, size = 5,
     ) +
     geom_errorbar(
       aes(ymin = ci_lower, ymax = ci_upper),

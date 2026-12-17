@@ -29,24 +29,26 @@ ui <- page_navbar(
   padding = c(25, 5, 50, 5),
   header = includeCSS("styles/styles.css"),
   app_custom_footer(text = "v0.9.9 - © 2026 Serge Zaugg"),
-  
-  theme = bs_theme(version = 5, 
-    bootswatch = "cerulean", 
+  theme = bs_theme(
+    version = 5,
+    bootswatch = "cerulean",
     primary = "#B5A18B", secondary = "#B5A18B",
     bg = "#EBE3DA", fg = "#191612"
   ),
-  
+
 
   # Page 1
   nav_panel(
     "Simulate",
     layout_columns(
+      height = "350px",
       col_widths = c(4, 4, 4),
       ui_module_sim_param_usr_input(id = "pg01", icon = "❶", title = "Simulation parameters"),
       ui_module_lme_estimates(id = "pg01a", icon = "❷", title = "LMM estimates (accounts for clusters)"),
       ui_module_lme_estimates(id = "pg01b", icon = "❸", title = "OLS estimates (ignores clusters!)"),
     ),
     layout_columns(
+      height = "400px",
       col_widths = c(4, 4, 4),
       ui_quick_guide(icon = "❹", title = "Quick guide"),
       ui_module_show_plot_sim_data(id = "drk", icon = "❺", title = "Simulated data"),
@@ -74,7 +76,7 @@ server <- function(input, output, session) {
     df = dat,
     REML = reactive(input$use_reml)
   )
-  
+
   server_module_prepare_lme_outputs(id = "pg01a", lme_obj = lme_obj)
   # fit simple lm
   slm_obj <- server_module_fit_lm_mod(df = dat) # not using input or output

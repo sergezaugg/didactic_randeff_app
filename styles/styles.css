@@ -2,6 +2,14 @@
 CSS styles 
 ===================================================== */
 
+html, body {
+    min-height: 100vh;
+    height: auto;
+}
+
+body {
+    min-height: 100vh;
+}
 
 /* Main container */
 .container-fluid {
@@ -31,13 +39,38 @@ CSS styles
 
 .custom-value-box .value-box-title {
   color: var(--vb-title) !important;
-  font-size: 20px;
+  font-size: 16px;
 }
 
 .custom-value-box .value-box-value {
   color: var(--vb-text) !important;
-  font-size: 18px;
+  font-size: 20px;
 }
+
+.custom-value-box .value-box-area {
+  min-height: 0 !important;
+  padding: 0.25rem 0.5rem !important;
+  overflow: hidden !important;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.custom-value-box .value-box-title {
+  margin: 0 !important;
+  font-size: 16px;
+  text-align: center;
+}
+
+.custom-value-box .shiny-html-output {
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: center;
+}
+
 
 
 /* =========================
@@ -80,9 +113,6 @@ LIGHT MODE — WARM STONE
   background: #f7f0dc !important;
   color: rgb(57, 51, 46) !important;
 }
-   
-   
-
 
 /* =========================
    DARK MODE — WARM CHARCOAL
