@@ -94,6 +94,12 @@ LIGHT MODE — WARM STONE
   --bs-card-border-color: rgb(207, 197, 184);
 }
 
+[data-bs-theme="light"] .well {
+  background-color: #EBE3DA;
+  border-color: rgb(207, 197, 184);
+}
+
+
 /* Buttons */
 [data-bs-theme="light"] button[id$="btn_rerun"],
 [data-bs-theme="light"] button[id$="btn_rerun_sim"] {
@@ -134,6 +140,12 @@ LIGHT MODE — WARM STONE
   --bs-card-bg: #191612;
   --bs-card-border-color: rgb(81, 72, 64);
 }
+
+[data-bs-theme="dark"] .well {
+  background-color: #191612;
+  border-color: rgb(81, 72, 64);
+}
+
 
 /* Buttons */
 [data-bs-theme="dark"] button[id$="btn_rerun"],
