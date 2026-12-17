@@ -47,38 +47,31 @@ ui_module_sim_param_usr_input <- function(id, icon, title = "") {
         sliderInput(
           inputId = ns("n_between_b"),
           "N Clusters B", min = 2, max = 20, value = 5, step = 1, ticks = FALSE
-        )
+        ),
       ),
       # Column 3
       div(
-        
         tagAppendAttributes(
           numericInput(
             inputId = ns("sd_between"),
             "SD btw clusters", 0.5, min = 0.1, max = 2, step = 0.1
           ),
-          onkeydown = "return false;" 
+          onkeydown = "return false;"
         ),
-        
         tagAppendAttributes(
           numericInput(
             inputId = ns("sd_within"),
             "SD residual", 0.2, min = 0.1, max = 2, step = 0.1
           ),
-          onkeydown = "return false;" 
+          onkeydown = "return false;"
         ),
-        
         tagAppendAttributes(
           numericInput(
             inputId = ns("n_within"),
             "N per cluster", 10, min = 2, max = 20
           ),
-          onkeydown = "return false;" 
+          onkeydown = "return false;"
         ),
-        
-        
-        
-        
       )
     )
   )
@@ -96,14 +89,16 @@ ui_module_lme_estimates <- function(id, icon = "", title = "") {
       value_box(
         title = "Mean effect",
         value = uiOutput(outputId = ns("effect_mean")),
-        height = "60px", 
+        # height = "30px",
         theme = "secondary",
         class = "custom-value-box"
       ),
       value_box(
         title = "SD between",
         value = uiOutput(outputId = ns("sd_between")),
-        height = "60px", theme = "primary", class = "custom-value-box"
+        # height = "100px",
+        theme = "primary", 
+        class = "custom-value-box"
       ),
       col_widths = c(6, 6)
     ),
@@ -111,12 +106,14 @@ ui_module_lme_estimates <- function(id, icon = "", title = "") {
       value_box(
         title = "95% CI",
         value = uiOutput(outputId = ns("effect_std")),
-        height = "60px", theme = "primary", class = "custom-value-box"
+        # height = "30px", 
+        theme = "primary", class = "custom-value-box"
       ),
       value_box(
         title = "SD residuals",
         value = uiOutput(outputId = ns("sd_resid")),
-        height = "60px", theme = "primary", class = "custom-value-box"
+        # height = "30px", 
+        theme = "primary", class = "custom-value-box"
       ),
       col_widths = c(6, 6)
     ),
@@ -124,7 +121,8 @@ ui_module_lme_estimates <- function(id, icon = "", title = "") {
       value_box(
         title = "P-value effect",
         value = uiOutput(outputId = ns("effect_pval")),
-        height = "60px", theme = "primary", class = "custom-value-box"
+        # height = "30px", 
+        theme = "primary", class = "custom-value-box"
       ),
       col_widths = c(6, 6)
     )

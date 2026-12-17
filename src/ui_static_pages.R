@@ -8,6 +8,8 @@ ui_quick_guide <- function(icon, title) {
     card_header(
       div(icon, span(title), style = "display: flex; align-items: center; gap: 10px;")
     ),
+    p(ptext$quick_guide_tx_0),
+    tags$hr(style = "margin-top: 2px; margin-bottom: 2px;"),
     div(
       lapply(1:4, function(i) {
         div(
@@ -17,7 +19,20 @@ ui_quick_guide <- function(icon, title) {
       })
     ),
     tags$hr(style = "margin-top: 2px; margin-bottom: 2px;"),
-    p(ptext$quick_guide_tx_5)
+    p(ptext$quick_guide_tx_5a),
+    p(ptext$quick_guide_tx_5b),
+    tags$hr(style = "margin-top: 2px; margin-bottom: 2px;"),
+    fluidRow(
+      column(3, p("Stats Params: ")),
+      column(
+        9,
+        checkboxInput(
+          inputId = "use_reml",
+          label = "REML",
+          value = FALSE
+        )
+      )
+    )
   )
 }
 
@@ -41,11 +56,6 @@ ui_about_page <- function() {
             tags$p(
               "Web-app concept, analytics and implementation by",
               "Serge Zaugg (",
-              tags$a("LinkedIn",
-                href = "https://www.linkedin.com/in/dkifh34rtn345eb5fhrthdbgf45/",
-                target = "_blank"
-              ),
-              ", ",
               tags$a("GitHub",
                 href = "https://github.com/sergezaugg",
                 target = "_blank"

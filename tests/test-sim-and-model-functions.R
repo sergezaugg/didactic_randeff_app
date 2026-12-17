@@ -53,28 +53,25 @@ make_true_effect <- function() {
 # ==========================================================
 
 testthat::test_that("Data generation returns a data frame", {
-  
   dat <- make_test_data()
-  
+
   testthat::expect_s3_class(dat, "data.frame")
 })
 
 
 testthat::test_that("Data generation produces the expected number of observations", {
-  
   dat <- make_test_data()
-  
+
   expected_n <- (test_par$n_be_a + test_par$n_be_b) *
     test_par$n_wi
-  
+
   testthat::expect_equal(nrow(dat), expected_n)
 })
 
 
 test_that("Generated data contain no missing values", {
-  
   dat <- make_test_data()
-  
+
   expect_false(anyNA(dat))
 })
 
@@ -84,19 +81,17 @@ test_that("Generated data contain no missing values", {
 # ==========================================================
 
 test_that("Random effects model returns a list", {
-  
   lme_obj <- make_test_lme()
-  
+
   expect_type(lme_obj, "list")
 })
 
 
 test_that("Random effects model returns fixed effects", {
-  
   lme_obj <- make_test_lme()
-  
+
   expect_s3_class(lme_obj$df_fixed, "data.frame")
-  
+
   expect_true(all(c(
     "Term",
     "Estimate",
@@ -108,57 +103,53 @@ test_that("Random effects model returns fixed effects", {
 
 
 test_that("Random effects model estimates the group effect", {
-  
   lme_obj <- make_test_lme()
-  
+
   effect <- lme_obj$df_fixed |>
     filter(Term == "groupB")
-  
+
   expect_equal(nrow(effect), 1)
-  
+
   expect_true(is.finite(effect$Estimate))
 })
 
 
 test_that("Random effects model returns valid confidence intervals", {
-  
   lme_obj <- make_test_lme()
-  
+
   effect <- lme_obj$df_fixed |>
     filter(Term == "groupB")
-  
+
   expect_true(effect$ci_lower <= effect$Estimate)
   expect_true(effect$Estimate <= effect$ci_upper)
 })
 
 
 test_that("Random effects model returns valid variance components", {
-  
   lme_obj <- make_test_lme()
-  
+
   random <- lme_obj$df_random
-  
+
   expect_s3_class(random, "data.frame")
-  
+
   expect_true(all(c(
     "groups",
     "std_dev"
   ) %in% names(random)))
-  
+
   expect_true(all(is.finite(random$std_dev)))
   expect_true(all(random$std_dev >= 0))
-  
+
   expect_true("cluster" %in% random$groups)
   expect_true("Residual" %in% random$groups)
 })
 
 
 test_that("Random effects model returns a valid p-value", {
-  
   lme_obj <- make_test_lme()
-  
+
   expect_length(lme_obj$p_value, 1)
-  
+
   expect_true(is.finite(lme_obj$p_value))
   expect_true(lme_obj$p_value >= 0)
   expect_true(lme_obj$p_value <= 1)
@@ -170,24 +161,22 @@ test_that("Random effects model returns a valid p-value", {
 # ==========================================================
 
 test_that("Simple linear model returns fixed effects", {
-  
   lm_obj <- make_test_lm()
-  
+
   expect_s3_class(lm_obj$df_fixed, "data.frame")
-  
+
   expect_true("groupB" %in% lm_obj$df_fixed$Term)
 })
 
 
 test_that("Simple linear model returns valid confidence intervals", {
-  
   lm_obj <- make_test_lm()
-  
+
   effect <- lm_obj$df_fixed |>
     filter(Term == "groupB")
-  
+
   expect_equal(nrow(effect), 1)
-  
+
   expect_true(effect$ci_lower < effect$Estimate)
   expect_true(effect$Estimate < effect$ci_upper)
 })
@@ -198,28 +187,23 @@ test_that("Simple linear model returns valid confidence intervals", {
 # ==========================================================
 
 test_that("Hierarchical data plot returns a ggplot object", {
-  
   dat <- make_test_data()
-  
+
   plot_obj <- plot_hierarchical_data(dat = dat)
-  
+
   expect_s3_class(plot_obj, "ggplot")
 })
 
 test_that("Forest plot returns a ggplot object", {
-  
   dat <- make_test_data()
   lm_obj <- fit_simple_linear_model(df = dat)
   lme_obj <- fit_random_effects_model(df = dat)
-  
+
   p <- make_forest_plot(
     lm_obj = lm_obj,
     lme_obj = lme_obj,
     true_effect = make_true_effect
   )
-  
+
   expect_s3_class(p, "ggplot")
 })
-
-
-
