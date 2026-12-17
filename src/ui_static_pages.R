@@ -8,6 +8,9 @@ ui_quick_guide <- function(icon, title) {
     card_header(
       div(icon, span(title), style = "display: flex; align-items: center; gap: 10px;")
     ),
+    
+    p(ptext$quick_guide_tx_0),
+    tags$hr(style = "margin-top: 2px; margin-bottom: 2px;"),
     div(
       lapply(1:4, function(i) {
         div(

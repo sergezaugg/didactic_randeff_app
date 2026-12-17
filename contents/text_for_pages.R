@@ -29,6 +29,14 @@ ptext <- list(
     p-values, and confidence intervals.
     ",
   
+  
+  quick_guide_tx_0 = "Each time you hit Re-run, a new dataset is simulated, with random realizations 
+  of the between- and within-group variability. You can examine how the p-values and CIs behave for that particular dataset.
+  
+  Hit Re-run several times andexplore the plots to get an 
+  intuitive understanding of how the models behave.
+  ",
+  
   quick_guide_tx_1 = "Panel 1: Set true values from which to simulate datasets",
   quick_guide_tx_2 = "Panel 5: See realization of dataset (RE-RUN to simulate new)",
   quick_guide_tx_3 = "Panel 2 & 3: See effect etimates (95%-CIs) from LMM & SLM",
