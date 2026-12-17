@@ -23,12 +23,22 @@ ui_quick_guide <- function(icon, title) {
     p(ptext$quick_guide_tx_5a),
     p(ptext$quick_guide_tx_5b),
     
-    checkboxInput(
-      # inputId = ns("use_reml"),
-      inputId = "use_reml",
-      label = "REML",
-      value = FALSE
+    tags$hr(style = "margin-top: 2px; margin-bottom: 2px;"),
+    
+    
+    fluidRow(
+      column(3, p("Stats Params: ")),
+      column(
+        9,
+        checkboxInput(
+          inputId = "use_reml",
+          label = "REML",
+          value = FALSE
+        )
+      )
     )
+    
+    
     
   )
 }

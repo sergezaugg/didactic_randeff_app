@@ -46,7 +46,7 @@ ptext <- list(
   " ,
   
   quick_guide_tx_5b = "
-  * Approximately 5 out of every 100 simulations.
+  * Approximately 5 of 100 simulations.
   "   
     
   

@@ -48,12 +48,6 @@ ui_module_sim_param_usr_input <- function(id, icon, title = "") {
           inputId = ns("n_between_b"),
           "N Clusters B", min = 2, max = 20, value = 5, step = 1, ticks = FALSE
         ),
-        # checkboxInput(
-        #   # inputId = ns("use_reml"),
-        #   inputId = "use_reml",
-        #   label = "REML",
-        #   value = TRUE
-        # )
       ),
       # Column 3
       div(
