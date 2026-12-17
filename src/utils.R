@@ -3,6 +3,10 @@
 # Author : Serge Zaugg
 # ---------------------------
 
+
+
+
+
 generate_hierarchical_data <- function(par) {
   n <- (par$n_be_a + par$n_be_b) * par$n_wi
   n_clu <- (par$n_be_a + par$n_be_b)
@@ -97,14 +101,14 @@ plot_hierarchical_data <- function(dat, dark_mode = FALSE) {
   # fg <- if (dark_mode) "#c0ad8d" else "#302d27" # axis labels
   # border <- if (dark_mode) "#c0ad8d" else "#302d27" # plot borders
   # point_col <- if (dark_mode) "#E0E0E0" else "#000000"
-  # clust_col <- if (dark_mode) "#FFB000" else "#E65D00"
-  # grp_mean_col <- if (dark_mode) "#c0ad8d" else "#302d27"
+  clust_col <- if (dark_mode) "#FFB000" else "#E65D00"
+  grp_mean_col <- if (dark_mode) "#c0ad8d" else "#302d27"
 
   ggplot(dat, aes(x = factor(cluster), y = y)) +
     geom_jitter(width = 0.1, height = 0) +
     geom_hline(
       aes(yintercept = mu),
-      # colour = grp_mean_col,
+      colour = grp_mean_col,
       linewidth = 0.8,
       linetype = "dashed"
     ) +
@@ -118,7 +122,7 @@ plot_hierarchical_data <- function(dat, dark_mode = FALSE) {
       ),
       hjust = -0.1,
       vjust = -0.6,
-      # colour = grp_mean_col,
+      colour = grp_mean_col,
       size = 5
     ) +
     
@@ -129,7 +133,7 @@ plot_hierarchical_data <- function(dat, dark_mode = FALSE) {
         y = mu + error_between,
         yend = mu + error_between
       ),
-      # colour = clust_col,
+      colour = clust_col,
       linewidth = 1
     ) +
     facet_wrap(~group, scales = "free_x") +
@@ -155,7 +159,7 @@ make_forest_plot <- function(lm_obj, lme_obj, true_effect, dark_mode = FALSE) {
   # bg <- if (dark_mode) "#000000" else "white"
   # fg <- if (dark_mode) "#c0ad8d" else "#302d27"
   # border <- if (dark_mode) "#c0ad8d" else "#302d27"
-  # line_col <- if (dark_mode) "#FFB000" else "#E65D00"
+  line_col <- if (dark_mode) "#FFB000" else "#E65D00"
   # clust_col <- if (dark_mode) "#FFB000" else "#E65D00"
 
   ggplot(plot_df, aes(x = Model, y = Estimate)) +
@@ -171,9 +175,9 @@ make_forest_plot <- function(lm_obj, lme_obj, true_effect, dark_mode = FALSE) {
       aes(ymin = ci_lower, ymax = ci_upper),
       width = 0.15,
       linewidth = 0.8,
-      # colour = line_col
+      colour = line_col
     ) +
-    geom_point(size = 3) +
+    geom_point(size = 7, shape = 18, colour = line_col) +
     labs(
       y = "Estimated effect (95% CI)",
       x = NULL,
