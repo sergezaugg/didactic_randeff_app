@@ -97,10 +97,6 @@ plot_hierarchical_data <- function(dat, dark_mode = FALSE) {
     dplyr::mutate(x_pos = as.numeric(factor(cluster))) |>
     dplyr::ungroup()
 
-  # bg <- if (dark_mode) "#000000" else "white"
-  # fg <- if (dark_mode) "#c0ad8d" else "#302d27" # axis labels
-  # border <- if (dark_mode) "#c0ad8d" else "#302d27" # plot borders
-  # point_col <- if (dark_mode) "#E0E0E0" else "#000000"
   clust_col <- if (dark_mode) "#FFB000" else "#E65D00"
   grp_mean_col <- if (dark_mode) "#c0ad8d" else "#302d27"
 
@@ -108,7 +104,7 @@ plot_hierarchical_data <- function(dat, dark_mode = FALSE) {
     geom_jitter(width = 0.1, height = 0) +
     geom_hline(
       aes(yintercept = mu),
-      colour = grp_mean_col,
+      # colour = grp_mean_col,
       linewidth = 0.8,
       linetype = "dashed"
     ) +
@@ -118,11 +114,10 @@ plot_hierarchical_data <- function(dat, dark_mode = FALSE) {
       aes(
         x = -Inf,
         y = mu,
-        label = "True Mean"
+        label = "Group Mean"
       ),
       hjust = -0.1,
       vjust = -0.6,
-      colour = grp_mean_col,
       size = 5
     ) +
     
@@ -131,10 +126,15 @@ plot_hierarchical_data <- function(dat, dark_mode = FALSE) {
         x = x_pos - 0.2,
         xend = x_pos + 0.2,
         y = mu + error_between,
-        yend = mu + error_between
+        yend = mu + error_between,
+        colour = "Per-cluster mean"
       ),
-      colour = clust_col,
+      # colour = clust_col,
       linewidth = 1
+    ) +
+    scale_colour_manual(
+      name = NULL,
+      values = c("Per-cluster mean" = clust_col)
     ) +
     facet_wrap(~group, scales = "free_x") +
     labs(x = "Cluster", y = "Outcome", title = NULL) +
@@ -145,6 +145,8 @@ plot_hierarchical_data <- function(dat, dark_mode = FALSE) {
       axis.title = element_text(size = 16),
       panel.border = element_rect(fill = NA),
       strip.text = element_text(size = 16, face = "bold"),
+      legend.position = "bottom",
+      legend.text = element_text(size = 16)
     )
 }
 
@@ -156,16 +158,12 @@ make_forest_plot <- function(lm_obj, lme_obj, true_effect, dark_mode = FALSE) {
   ) %>%
     filter(Term == "groupB")
 
-  # bg <- if (dark_mode) "#000000" else "white"
-  # fg <- if (dark_mode) "#c0ad8d" else "#302d27"
-  # border <- if (dark_mode) "#c0ad8d" else "#302d27"
   line_col <- if (dark_mode) "#FFB000" else "#E65D00"
-  # clust_col <- if (dark_mode) "#FFB000" else "#E65D00"
 
   ggplot(plot_df, aes(x = Model, y = Estimate)) +
-    geom_hline(yintercept = 0.0, linetype = "dashed", color = "#777777") +
+    geom_hline(yintercept = 0.0, linetype = "dashed") +
     annotate("text", x = -Inf, y = 0.0, label = "H0",
-             vjust = -0.6, hjust = -0.1, size = 5, color = "#777777"
+             vjust = -0.6, hjust = -0.1, size = 5
     ) +
     geom_hline(yintercept = true_effect(), linetype = "dashed") +
     annotate("text", x = -Inf, y = true_effect(), label = "True effect",
@@ -187,10 +185,11 @@ make_forest_plot <- function(lm_obj, lme_obj, true_effect, dark_mode = FALSE) {
     scale_x_discrete(
       labels = c(
         "0_LME" = "LMM",
-        "1_LM"  = "SLM"
+        "1_LM"  = "OLS"
       )
     ) +
     theme(
+      panel.grid = element_blank(),
       plot.margin = margin(20, 20, 20, 20),
       axis.text = element_text(size = 16),
       axis.title = element_text(size = 16),
